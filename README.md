@@ -10,7 +10,7 @@ A static site with no build step, hosted on GitHub Pages at https://www.waruindu
 - `assets/img/warui-avatar.png` is the illustrated avatar at the centre of the hero.
 - `assets/img/volume-5/` holds the twelve pages shown in the portfolio preview.
 - `docs/tale-of-craft-volume-5.pdf` is the full portfolio, opened by the "Read the full volume" button. When Volume 6 is out, replace it and the preview pages.
-- `assets/css/site.css` holds the WN brand system (palette, Reckless Neue and Work Sans, spacing).
+- `assets/css/site.css` holds the WN brand system (palette, Reckless Neue and Instrument Sans, spacing).
 - `assets/js/site.js` runs the mobile menu, the contact form, and the draft switch described below.
 - `thanks.html` and `404.html` are the confirmation and not-found pages.
 - `CNAME` tells GitHub Pages to serve the site on www.waruinduati.com.
@@ -37,4 +37,4 @@ Messages go to the studio inbox through FormSubmit (formsubmit.co). The first me
 
 ## Fonts
 
-Headings use Reckless Neue (Light and Regular), supplied by Warui and self-hosted in `assets/fonts/`; it is a commercial typeface, so its web use depends on Warui's licence. Work Sans is under the SIL Open Font License and stands in for Miranda Sans, the brand's licensed body face.
+Headings use Reckless Neue (Light and Regular), supplied by Warui and self-hosted in `assets/fonts/`; it is a commercial typeface, so its web use depends on Warui's licence. Body text uses Instrument Sans (Regular, Medium, SemiBold), under the SIL Open Font License (`assets/fonts/InstrumentSans-OFL.txt`), taken from the Fontsource package and split into Latin and Latin Extended files.
