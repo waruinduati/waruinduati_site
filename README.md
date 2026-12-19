@@ -25,7 +25,7 @@ The "In others' words" section carries placeholder quotes and names. It is marke
 
 ## Substack
 
-The Tale of Craft section ends with a single link to Warui's thoughts on Substack. It carries `data-substack`; replace `https://substack.com/` with the publication address.
+The Tale of Craft section ends with a single link to Warui's thoughts on Substack, at https://waruinduati.substack.com/. The link carries `data-substack`.
 
 ## Updating the portfolio
 
