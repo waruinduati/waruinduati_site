@@ -7,6 +7,16 @@
     document.documentElement.classList.add("show-drafts");
   }
 
+  // Heading word spacing is tuned for Cheroly. Turn it on only once Cheroly has loaded,
+  // so the Newsreader fallback keeps its own spacing.
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('300 1em "Cheroly"').then(function (faces) {
+      if (faces.some(function (f) { return f.status === "loaded"; })) {
+        document.documentElement.classList.add("fonts-cheroly");
+      }
+    }).catch(function () {});
+  }
+
   // Year in the footer
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();

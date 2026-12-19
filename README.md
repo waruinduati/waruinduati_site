@@ -38,3 +38,5 @@ Messages go to the studio inbox through FormSubmit (formsubmit.co). The first me
 ## Fonts
 
 Headings use Cheroly by MarvaDesign (Light and Regular), supplied by Warui and self-hosted in `assets/fonts/`; it is a commercial typeface, so its web use depends on Warui's licence. Body text uses Satoshi by Indian Type Foundry (Fontshare), as one variable file for upright and one for italic, covering weights 300 to 900; the site uses Regular for body text and Medium and SemiBold for emphasis and labels. Satoshi is distributed under the ITF Free Font License (https://fontshare.com/terms).
+
+Fallbacks: Newsreader (headings) and Plus Jakarta Sans (body) sit second in each font stack, self-hosted as variable files in `assets/fonts/`. Browsers only download them if Cheroly or Satoshi can't be used. Both are planned for the 2027 brand update, and both are open source under the SIL Open Font License (licence texts alongside the font files). To make them the main fonts later, move them to the front of `--serif` and `--sans` in `assets/css/site.css`, update the preloads in `index.html`, and remove the extra heading word spacing that was added for Cheroly.
