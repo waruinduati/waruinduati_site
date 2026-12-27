@@ -7,14 +7,49 @@
     document.documentElement.classList.add("show-drafts");
   }
 
-  // Heading word spacing is tuned for Cheroly. Turn it on only once Cheroly has loaded,
-  // so the Newsreader fallback keeps its own spacing.
-  if (document.fonts && document.fonts.load) {
-    document.fonts.load('300 1em "Cheroly"').then(function (faces) {
-      if (faces.some(function (f) { return f.status === "loaded"; })) {
-        document.documentElement.classList.add("fonts-cheroly");
-      }
-    }).catch(function () {});
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // The About statement fills in word by word as it scrolls into view.
+  // Without scripting, or when reduced motion is set, it simply shows in full.
+  var fillEls = document.querySelectorAll("[data-fill]");
+  if (fillEls.length && !reduceMotion && window.requestAnimationFrame) {
+    document.documentElement.classList.add("js-fill");
+    var groups = Array.prototype.map.call(fillEls, function (el) {
+      var words = el.textContent.trim().split(/\s+/);
+      el.textContent = "";
+      var spans = words.map(function (w, i) {
+        var s = document.createElement("span");
+        s.className = "w";
+        s.textContent = w;
+        el.appendChild(s);
+        if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
+        return s;
+      });
+      return { el: el, spans: spans, shown: -1 };
+    });
+    var pendingFill = false;
+    var updateFill = function () {
+      pendingFill = false;
+      var vh = window.innerHeight;
+      var start = vh * 0.9, end = vh * 0.5; // begins as the top enters, complete once the last line passes mid-screen
+      groups.forEach(function (g) {
+        var r = g.el.getBoundingClientRect();
+        var p = (start - r.top) / ((start - end) + r.height);
+        p = Math.max(0, Math.min(1, p));
+        var n = Math.round(p * g.spans.length);
+        if (n === g.shown) return;
+        g.spans.forEach(function (s, i) { s.classList.toggle("on", i < n); });
+        g.shown = n;
+      });
+    };
+    var queueFill = function () {
+      if (pendingFill) return;
+      pendingFill = true;
+      window.requestAnimationFrame(updateFill);
+    };
+    window.addEventListener("scroll", queueFill, { passive: true });
+    window.addEventListener("resize", queueFill);
+    updateFill();
   }
 
   // Year in the footer
@@ -52,7 +87,7 @@
     var labelEl = document.getElementById("viewer-label");
     var prevBtn = document.querySelector('.viewer-btn[data-dir="-1"]');
     var nextBtn = document.querySelector('.viewer-btn[data-dir="1"]');
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var reduce = reduceMotion;
     var index = 0, ticking = false;
 
     var nearest = function () {

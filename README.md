@@ -6,12 +6,12 @@ A static site with no build step, hosted on GitHub Pages at https://www.waruindu
 
 ## Structure
 
-- `index.html` is the homepage: hero (with the avatar), about, practice, approach, Tale of Craft (portfolio preview and a link to Substack), endorsements, and conversations I welcome.
-- `assets/img/warui-avatar.png` is the illustrated avatar at the centre of the hero.
+- `index.html` is the homepage: hero (the name at full size, with the avatar on Oxblood), about, practice, approach, Tale of Craft (portfolio preview and a link to Substack), endorsements, conversations I welcome, and the contact band.
+- `assets/img/warui-avatar.png` is the illustrated avatar in the hero.
 - `assets/img/volume-5/` holds the twelve pages shown in the portfolio preview.
 - `docs/tale-of-craft-volume-5.pdf` is the full portfolio, opened by the "Read the full volume" button. When Volume 6 is out, replace it and the preview pages.
-- `assets/css/site.css` holds the WN brand system (palette, Cheroly and Satoshi, spacing).
-- `assets/js/site.js` runs the mobile menu, the contact form, and the draft switch described below.
+- `assets/css/site.css` holds the WN 2027 brand system (Oxblood, Espresso, and Camel on Ivory; Evening and Plus Jakarta Sans; spacing).
+- `assets/js/site.js` runs the mobile menu, the portfolio preview, the word-by-word fill on the About statement, the contact form, and the draft switch described below.
 - `thanks.html` and `404.html` are the confirmation and not-found pages.
 - `CNAME` tells GitHub Pages to serve the site on www.waruinduati.com.
 
@@ -29,7 +29,7 @@ The Tale of Craft section ends with a single link to Warui's thoughts on Substac
 
 ## Updating the portfolio
 
-When a new volume of Tale of Craft is ready, add the PDF to `docs/`, render the preview pages to `assets/img/`, and update the slides, the file size label, and the chapter list in `index.html`.
+When a new volume of Tale of Craft is ready, add the PDF to `docs/`, render the preview pages to `assets/img/`, and update the slides in `index.html` and the "Latest volume" line in the hero.
 
 ## Contact form
 
@@ -37,6 +37,8 @@ Messages go to the studio inbox through FormSubmit (formsubmit.co). The first me
 
 ## Fonts
 
-Headings use Cheroly by MarvaDesign (Light and Regular), supplied by Warui and self-hosted in `assets/fonts/`; it is a commercial typeface, so its web use depends on Warui's licence. Body text uses Satoshi by Indian Type Foundry (Fontshare), as one variable file for upright and one for italic, covering weights 300 to 900; the site uses Regular for body text and Medium and SemiBold for emphasis and labels. Satoshi is distributed under the ITF Free Font License (https://fontshare.com/terms).
+Titles use Evening by Bryce Wilner (https://github.com/brycewilner/Evening), a single-weight display face under the SIL Open Font License. It is fine and light by design, so it is only used at large sizes: the name, the section statements, the practice titles, the step numerals, and the email in the contact band. Everything else is Plus Jakarta Sans (variable, SIL Open Font License): Regular for body text, Medium for labels, SemiBold for small headings. Both are self-hosted in `assets/fonts/`, with their licences alongside.
 
-Fallbacks: Newsreader (headings) and Plus Jakarta Sans (body) sit second in each font stack, self-hosted as variable files in `assets/fonts/`. Browsers only download them if Cheroly or Satoshi can't be used. Both are planned for the 2027 brand update, and both are open source under the SIL Open Font License (licence texts alongside the font files). To make them the main fonts later, move them to the front of `--serif` and `--sans` in `assets/css/site.css`, update the preloads in `index.html`, and remove the extra heading word spacing that was added for Cheroly.
+## Colour
+
+The 2027 palette from the Warui Nduati Brand Book: Ivory #F4F1EC leads, Oxblood #4E1F25 carries headings and the hero and contact grounds, Espresso #3F2F22 is the Tale of Craft panel, Stone #E3DFD4 the approach panel, and Camel #9E7858 the accent. Two small Camel tints keep text readable: #A88261 behind button text and #93704F for the numerals on Stone.
