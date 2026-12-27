@@ -1,12 +1,6 @@
 (function () {
   "use strict";
 
-  // Draft content (marked data-draft) is hidden by default in CSS.
-  // It only shows away from the live domain, so placeholders never reach visitors.
-  if (!/(^|\.)waruinduati\.com$/.test(location.hostname)) {
-    document.documentElement.classList.add("show-drafts");
-  }
-
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // The About statement fills in word by word as it scrolls into view.
