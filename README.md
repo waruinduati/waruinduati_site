@@ -1,6 +1,6 @@
 # waruinduati.com
 
-The website for Warui Nduati, a brand and creative strategist in Nairobi.
+The website for Warui Nduati, working in brand management, brand experience, and creative direction in Nairobi.
 
 A static site with no build step, hosted on GitHub Pages at https://www.waruinduati.com.
 
